@@ -1,0 +1,20 @@
+name: compile
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: HospitalManagementSystem
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      # The MySQL driver is loaded at runtime, so compiling doesn't need it.
+      - run: javac -d out $(find src -name '*.java')

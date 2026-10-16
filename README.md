@@ -46,7 +46,7 @@ HospitalManagementSystem/
 │   ├── staff/          # Staff management
 │   └── treatment/      # Treatment management
 ├── bin/                # Compiled Java class files
-├── hospital_db (2).sql # SQL script for database setup
+├── hospital_db.sql # SQL script for database setup
 └── README.md           # Project documentation
 ```
 
@@ -67,20 +67,22 @@ HospitalManagementSystem/
    ```
 2. **Database Setup**
    - Open MySQL Workbench or your preferred SQL client.
-   - Import the `hospital_db (2).sql` file to create the database and tables.
-3. **Configure Database Connection**
-   - Edit `src/db/DB.java` to match your MySQL username, password, and database URL.
-4. **Compile the Project**
-   - Open a terminal in the `HospitalManagementSystem` directory and run:
+   - Import `hospital_db.sql` to create the database and tables.
+3. **Get the MySQL driver**
+   - Download [MySQL Connector/J](https://dev.mysql.com/downloads/connector/j/) and put the jar in `HospitalManagementSystem/lib/` (the Eclipse classpath expects `lib/mysql-connector-j-9.3.0.jar`).
+4. **Configure the connection** (optional)
+   - The app reads `HMS_DB_URL`, `HMS_DB_USER` and `HMS_DB_PASSWORD`, and defaults to `jdbc:mysql://localhost:3306/hospital_db` as `root` with no password.
+5. **Compile and run**
+   - From the `HospitalManagementSystem` directory:
      ```sh
-     javac -d bin src/**/*.java
+     javac -d bin $(find src -name '*.java')
+     java -cp "bin:lib/*" auth.LoginForm     # use "bin;lib/*" on Windows
      ```
-5. **Run the Application**
-   - From the `bin` directory, start the main menu:
-     ```sh
-     java MainMenu
-     ```
+   - `auth.LoginForm` opens the login screen; `MainMenu` opens the main menu directly.
 
+## ✅ Checks
+
+GitHub Actions compiles every source file on each push. There are no automated tests yet.
 
 ## 🖥️ Usage
 
@@ -117,7 +119,7 @@ This project is for educational purposes only.
 ## 📬 Support & Contact
 
 - For questions or support, please open an issue in the repository.
-- For database or setup issues, check the comments in `hospital_db (2).sql` and `src/db/DB.java`.
+- For database or setup issues, check the comments in `hospital_db.sql` and `src/db/DB.java`.
 - For feature requests, use the Issues or Discussions tab.
 
 
